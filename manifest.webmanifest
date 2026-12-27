@@ -1,0 +1,13 @@
+{
+  "name": "نسخه بهتر من",
+  "short_name": "نسخه بهتر من",
+  "description": "برنامه ۳۰ روزه سلامت، خواب و رشد فردی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e5",
+  "theme_color": "#315b45",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

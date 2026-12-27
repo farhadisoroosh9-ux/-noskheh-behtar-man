@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#315b45">
+<meta name="description" content="برنامه ۳۰ روزه سلامت، خواب و رشد فردی">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>نسخه بهتر من</title>
+<style>
+:root{--green:#315b45;--green2:#52765d;--cream:#f5f0e5;--paper:#fffdf7;--ink:#26352b;--muted:#758276;--line:#e6e1d5;--gold:#c49a52}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.7}
+header{background:var(--green);color:#fff;padding:24px 18px 30px;border-radius:0 0 26px 26px}
+.wrap{max-width:680px;margin:auto;padding:0 14px 34px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;opacity:.85}.mark{width:42px;height:42px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:23px}
+h1{font-size:26px;margin:12px 0 2px}header p{margin:0;color:#e3eadf;font-size:13px}
+main{margin-top:-15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:0 5px 18px #3a4b3810}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:12px}.big{font-size:25px;font-weight:bold;color:var(--green)}h2{font-size:17px;margin:0 0 10px;color:var(--green)}
+.progress{height:9px;background:#e8e8dc;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:var(--green2);border-radius:20px;transition:width .2s}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:13px;padding:10px 14px;background:var(--green);color:white;cursor:pointer}button.secondary{background:#e9eee6;color:var(--green)}button:disabled{opacity:.35}
+.nav{display:flex;gap:8px;align-items:center}.nav button{padding:8px 11px}.habit{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit input{width:20px;height:20px;accent-color:var(--green)}.habit label{flex:1}.habit small{display:block;color:var(--muted);font-size:11px}
+input[type=time],input[type=date],select,textarea{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink);width:100%}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
+textarea{min-height:84px;resize:vertical}.score{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:10px 0}.score input{grid-column:1/3;width:100%;accent-color:var(--green)}
+.weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:8px 0;text-align:center;border-radius:10px;background:#f0eee4;font-size:12px;color:var(--muted)}.day.active{background:var(--green);color:white}.day.done{outline:2px solid #91a78f}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26352b;color:white;padding:10px 16px;border-radius:14px;display:none}
+@media(min-width:600px){header{padding-left:calc((100% - 650px)/2);padding-right:calc((100% - 650px)/2)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">برنامه شخصی ۳۰ روزه</div><div style="font-size:13px">سلامت جسم · آرامش ذهن · رشد فردی</div></div><div class="mark">🌿</div></div>
+ <h1>نسخه بهتر من</h1><p>آرام و پیوسته؛ هر روز یک قدم کوچک</p>
+</div></header>
+<div class="wrap"><main>
+<section class="card">
+ <div class="row"><div><div class="muted">پیشرفت امروز</div><div class="big" id="percent">۰٪</div></div><div class="nav"><button class="secondary" id="prev">روز قبل</button><strong id="dayLabel">روز ۱ از ۳۰</strong><button class="secondary" id="next">روز بعد</button></div></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row muted"><span id="weekLabel">هفته اول</span><span id="walkGoal">هدف پیاده‌روی: ۱۰ دقیقه</span></div>
+</section>
+<section class="card">
+ <h2>چک‌لیست امروز</h2><div id="habits"></div>
+ <div class="row" style="margin-top:12px"><span class="muted" id="count">۰ از ۸ مورد</span><button class="secondary" id="clear">پاک کردن تیک‌های امروز</button></div>
+</section>
+<section class="card">
+ <h2>خواب و بیداری</h2><div class="field">
+  <div><label for="sleep">ساعت خواب</label><input id="sleep" type="time" value="00:00"></div>
+  <div><label for="wake">ساعت بیداری</label><input id="wake" type="time" value="08:00"></div>
+ </div><p class="muted">هدف پیشنهادی: ساعت خواب و بیداری نسبتاً ثابت و ۷ تا ۹ ساعت خواب شبانه.</p>
+</section>
+<section class="card">
+ <h2>حال امروز من</h2><div id="scores"></div>
+ <label class="muted" for="notes">یادداشت روزانه؛ امروز چه چیزی یاد گرفتم یا چه حسی داشتم؟</label>
+ <textarea id="notes" placeholder="سه خط برای خودت بنویس..."></textarea>
+ <div class="row" style="margin-top:12px"><button id="save">ذخیره روز</button><button class="secondary" id="export">خروجی گرفتن از اطلاعات</button></div>
+</section>
+<section class="card">
+ <h2>مسیر ۳۰ روزه</h2><div class="weekgrid" id="calendar"></div>
+ <p class="muted" id="phase">هفته اول: عادت‌سازی و پیاده‌روی آرام</p>
+</section>
+<section class="card">
+ <h2>یادآورهای مهم</h2>
+ <ul class="muted" style="padding-right:20px;margin:0">
+  <li>صبح‌ها چند دقیقه نور طبیعی دریافت کن.</li><li>کافئین را از عصر به بعد محدود کن.</li>
+  <li>شب‌ها نور و استفاده از گوشی را کمتر کن.</li><li>اگر یک روز از برنامه جا ماندی، روز بعد ادامه بده؛ جبران سنگین لازم نیست.</li>
+  <li>در صورت درد، سرگیجه یا ناخوشی، فعالیت را متوقف کن.</li>
+ </ul>
+</section>
+</main><footer>اطلاعات روی همین دستگاه ذخیره می‌شود. برای حفظشان، هر چند وقت یک‌بار خروجی بگیر.</footer></div>
+<div class="toast" id="toast"></div>
+<script>
+const names=[
+ ["پیاده‌روی روزانه","طبق هدف این هفته"],
+ ["دریافت نور طبیعی صبح","چند دقیقه نور روز"],
+ ["تغذیه و آب کافی","رسیدگی به بدن"],
+ ["محدود کردن کافئین عصر","برای خواب بهتر"],
+ ["پادکست یا کتاب صوتی","۱۰ تا ۱۵ دقیقه"],
+ ["تمرین آرام‌سازی","۵ دقیقه تنفس آرام"],
+ ["نوشتن خاطرات روز","سه خط قبل خواب"],
+ ["خواب منظم","آماده شدن برای خواب در زمان مناسب"]
+];
+const scoreNames=["کیفیت خواب","آرامش ذهن","انرژی روزانه","رضایت از عملکرد"];
+let day=1, data=JSON.parse(localStorage.getItem("betterMe30")||"{}");
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+function key(){return "d"+day}
+function record(){return data[key()] ||= {checks:[],sleep:"00:00",wake:"08:00",scores:[3,3,3,3],notes:""}}
+function goal(){return [10,15,20,25][Math.min(3,Math.floor((day-1)/7))]}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1800)}
+function persist(){localStorage.setItem("betterMe30",JSON.stringify(data))}
+function render(){
+ let r=record(),week=Math.ceil(day/7),pct=Math.round(r.checks.length/8*100);
+ $("dayLabel").textContent=`روز ${fa(day)} از ۳۰`;$("percent").textContent=fa(pct)+"٪";$("bar").style.width=pct+"%";
+ $("weekLabel").textContent="هفته "+["اول","دوم","سوم","چهارم"][week-1];$("walkGoal").textContent=`هدف پیاده‌روی: ${fa(goal())} دقیقه`;
+ $("prev").disabled=day===1;$("next").disabled=day===30;
+ $("habits").innerHTML=names.map((h,i)=>`<div class="habit"><input type="checkbox" id="h${i}" ${r.checks.includes(i)?"checked":""}><label for="h${i}">${h[0]}<small>${i===0?fa(goal())+" دقیقه":h[1]}</small></label></div>`).join("");
+ names.forEach((_,i)=>$("h"+i).addEventListener("change",e=>{r.checks=e.target.checked?[...new Set([...r.checks,i])]:r.checks.filter(x=>x!==i);persist();renderTop()}));
+ $("count").textContent=fa(r.checks.length)+" از ۸ مورد";
+ $("sleep").value=r.sleep;$("wake").value=r.wake;$("notes").value=r.notes;
+ $("scores").innerHTML=scoreNames.map((s,i)=>`<div class="score"><label for="s${i}">${s}</label><b id="sv${i}">${fa(r.scores[i])} از ۵</b><input id="s${i}" type="range" min="1" max="5" value="${r.scores[i]}"></div>`).join("");
+ scoreNames.forEach((_,i)=>$("s"+i).addEventListener("input",e=>{$("sv"+i).textContent=fa(+e.target.value)+" از ۵";r.scores[i]=+e.target.value;persist()}));
+ $("calendar").innerHTML=Array.from({length:30},(_,i)=>`<div class="day ${i+1===day?"active":""} ${data["d"+(i+1)]?.checks?.length===8?"done":""}" data-day="${i+1}">${fa(i+1)}</div>`).join("");
+ document.querySelectorAll(".day").forEach(el=>el.addEventListener("click",()=>{saveFields();day=+el.dataset.day;render()}));
+ $("phase").textContent=["هفته اول: عادت‌سازی و پیاده‌روی ۱۰ دقیقه‌ای","هفته دوم: منظم کردن خواب و پیاده‌روی ۱۵ دقیقه‌ای","هفته سوم: آرام‌سازی ذهن و پیاده‌روی ۲۰ دقیقه‌ای","هفته چهارم: تثبیت عادت‌ها و پیاده‌روی ۲۵ دقیقه‌ای"][week-1];
+}
+function renderTop(){let r=record(),pct=Math.round(r.checks.length/8*100);$("percent").textContent=fa(pct)+"٪";$("bar").style.width=pct+"%";$("count").textContent=fa(r.checks.length)+" از ۸ مورد";$("calendar").querySelector(`[data-day="${day}"]`)?.classList.toggle("done",r.checks.length===8)}
+function saveFields(){let r=record();r.sleep=$("sleep").value;r.wake=$("wake").value;r.notes=$("notes").value;scoreNames.forEach((_,i)=>{let el=$("s"+i);if(el)r.scores[i]=+el.value});persist()}
+$("prev").onclick=()=>{saveFields();day=Math.max(1,day-1);render()};
+$("next").onclick=()=>{saveFields();day=Math.min(30,day+1);render()};
+$("clear").onclick=()=>{record().checks=[];persist();render()};
+$("save").onclick=()=>{saveFields();toast("اطلاعات روز ذخیره شد 🌿")};
+$("export").onclick=()=>{saveFields();let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="نسخه-بهتر-من-پشتیبان.json";a.click();URL.revokeObjectURL(a.href);toast("پشتیبان آماده شد")};
+["sleep","wake","notes"].forEach(id=>$(id).addEventListener("change",saveFields));
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
